@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WHAT</title>
+<style>
+:root{--bg:#0b0b0d;--sf:#17171b;--tx:#f4f4f5;--mu:#9a9aa3;--ac:#e50914;--bl:#2f6bff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 440px at 50% -140px,rgba(229,9,20,.22),transparent 70%),radial-gradient(520px 380px at 105% 45%,rgba(229,9,20,.09),transparent 70%),var(--bg);background-attachment:fixed;color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .4s,color .4s;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#splash{position:fixed;inset:0;background:radial-gradient(520px 260px at 50% 58%,#ffe1e4,#fff 72%);z-index:100;display:grid;place-items:center;overflow:hidden;animation:sp .5s ease 2.3s forwards}
+#splash b{font-size:clamp(56px,16vw,150px);font-weight:900;letter-spacing:.14em;background:linear-gradient(90deg,#1a56ff,#8b5cf6 55%,#e50914);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(229,9,20,.25));padding-left:.14em;animation:zoom 1.7s cubic-bezier(.7,0,.9,.4) .7s forwards}
+@keyframes zoom{to{transform:scale(22);opacity:0}}
+@keyframes sp{to{opacity:0;visibility:hidden}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #8883}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 16px;max-width:1300px;margin:auto}
+.logo{font-weight:900;letter-spacing:.12em;font-size:22px;background:linear-gradient(90deg,#3b82f6,#8b5cf6 60%,#e50914);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav button{padding:7px 13px;border-radius:99px;color:var(--mu);white-space:nowrap;font-weight:600}
+nav button:hover{color:var(--tx)}nav button.on{color:var(--tx);background:var(--sf)}
+.search{background:var(--sf);border:1px solid #8884;border-radius:99px;padding:7px 14px;width:150px;min-width:0}
+.btn{background:var(--ac);color:#fff;padding:8px 16px;border-radius:8px;font-weight:700;white-space:nowrap}
+.btn.g{background:var(--sf);color:var(--tx);border:1px solid #8884}
+main{max-width:1300px;margin:auto;padding:16px 16px 60px}
+.hero{border-radius:14px;min-height:300px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;margin-bottom:26px}
+.hero h1{font-size:clamp(30px,6vw,56px);line-height:1.05;max-width:700px}
+.hero p{max-width:560px;color:#e8e8ea}
+h2{font-size:20px;margin:26px 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-bottom:14px}
+.chip{padding:6px 14px;border-radius:99px;background:var(--sf);color:var(--mu);white-space:nowrap;border:1px solid transparent}
+.chip.on{border-color:var(--ac);color:var(--tx)}
+.row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.row .card{flex:0 0 150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.card{text-align:left;display:block}
+.po{aspect-ratio:2/3;border-radius:10px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px;transition:transform .2s,box-shadow .2s}
+.card:hover .po{transform:scale(1.04);box-shadow:0 10px 30px #0007}
+.po img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.po span{position:relative;font-weight:800;font-size:16px;line-height:1.15;color:#fff;text-shadow:0 2px 8px #000a}
+.m{color:var(--mu);font-size:13px;margin-top:6px}
+.empty{padding:50px 10px;text-align:center;color:var(--mu)}
+.modal{position:fixed;inset:0;background:#000c;z-index:50;display:grid;place-items:center;padding:14px;overflow:auto}
+.box{background:var(--sf);border-radius:14px;width:100%;max-width:860px;padding:18px;max-height:96vh;overflow:auto}
+.box.sm{max-width:480px}
+.vid{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#aaa;text-align:center;padding:16px}
+.vid video,.vid iframe{width:100%;height:100%;border:0}
+.f{display:grid;gap:10px;margin-top:10px}
+.f input,.f select,.f textarea{background:var(--bg);border:1px solid #8884;border-radius:8px;padding:9px 11px;width:100%}
+.f label{font-size:13px;color:var(--mu)}
+.rowb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.sw{width:42px;height:42px;border-radius:50%;border:3px solid transparent}
+.sw.on{border-color:var(--tx)}
+.panel{background:var(--sf);border-radius:12px;padding:16px;margin-bottom:16px}
+.panel p{color:var(--mu);font-size:14px;margin:4px 0 10px}
+.pl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #8883}
+[hidden]{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fh{font-weight:700;margin-top:8px;padding-top:10px;border-top:1px solid #8883}.fh:first-child{border:0;padding:0;margin:0}.eps{display:grid;gap:6px;margin-top:8px}.epb{text-align:left;padding:9px 12px;border-radius:8px;background:var(--bg);border:1px solid transparent}.epb.on{border-color:var(--ac)}.epb b{color:var(--ac);margin-right:8px}.sh{display:flex;justify-content:space-between;align-items:baseline}.sh button{color:var(--mu);font-size:14px}footer{border-top:1px solid #8883}.fi{max-width:1300px;margin:auto;padding:20px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mu);font-size:14px}.soc{display:flex;gap:18px}.soc a{color:var(--tx);text-decoration:none;font-weight:600}.soc a:hover{color:var(--ac)}.soc span{opacity:.45}
+@media(prefers-reduced-motion:reduce){#splash b{animation:none}#splash{animation-delay:.3s}}
+@media(max-width:620px){.bar{flex-wrap:wrap}nav{order:3;flex-basis:100%}.search{flex:1;width:auto}.hero{min-height:240px;padding:20px}}
+</style></head>
+<body>
+<div id="splash"><b>WHAT</b></div>
+<header><div class="bar">
+<span class="logo">WHAT</span>
+<input class="search" id="q" placeholder="Search titles" aria-label="Search">
+<button class="btn" data-act="add">Add</button>
+<nav id="nav"></nav>
+</div></header>
+<main id="main"></main>
+<footer id="ft"></footer>
+<div id="modal"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.8/hls.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEC={movies:{n:'Movies',g:['Action','Horror','Thriller','Comedy','Drama','Sci-Fi','Romance','Crime']},
+anime:{n:'Anime',g:['Action','Fantasy','Romance','Sci-Fi','Slice of Life','Mystery']},
+series:{n:'Web Series',g:['Drama','Crime','Thriller','Comedy','Fantasy','Documentary']}};
+const THEMES={black:['#0b0b0d','#17171b','#f4f4f5','#9a9aa3'],blue:['#07101f','#0e1b33','#f2f6ff','#8fa3c7'],green:['#07140e','#0f2218','#f1fff6','#8fb5a0'],red:['#160808','#251010','#fff3f3','#c79a9a'],brown:['#140e08','#241a10','#fff7ee','#bfa68c'],white:['#fafafa','#ffffff','#111111','#666666']};
+const ACC={red:'#e50914',blue:'#2f6bff',green:'#1db954',orange:'#ff8a00',purple:'#8b5cf6',pink:'#ec4899'};
+let S={items:[],theme:'black',accent:'red',players:[],player:'auto',seeded:false,social:{}};
+const blobs={};let v='home',f='All',q='';
+try{const d=JSON.parse(localStorage.getItem('what_v1'));if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem('what_v1',JSON.stringify(S))}catch(e){}};
+const D=[['movies','Horror','The Hollow Hour'],['movies','Thriller','Last Signal'],['movies','Action','Iron Meridian'],['movies','Drama','Paper Harbor'],['movies','Sci-Fi','Orbit of Glass'],['movies','Comedy','Wrong Wedding'],
+['anime','Fantasy','Moonlit Blade'],['anime','Action','Skyfall Academy'],['anime','Romance','Spring Letters'],['anime','Mystery','Clockwork Town'],
+['series','Crime','Dead Ledger'],['series','Drama','The Long Tide'],['series','Thriller','Quiet Floor 9'],['series','Fantasy','Ashen Crown']];
+if(!S.seeded){S.items=D.map((d,i)=>({id:'d'+i,sec:d[0],genre:d[1],title:d[2],year:2020+i%6,desc:'Sample title. Replace it with your own content using the Add button.',poster:'',src:''}));S.seeded=true;save()}
+function theme(){const t=THEMES[S.theme]||THEMES.black,r=document.documentElement.style;r.setProperty('--bg',t[0]);r.setProperty('--sf',t[1]);r.setProperty('--tx',t[2]);r.setProperty('--mu',t[3]);r.setProperty('--ac',ACC[S.accent]||ACC.red)}
+function grad(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;return `linear-gradient(165deg,hsl(${h} 55% 38%),hsl(${(h+50)%360} 60% 12%))`}
+function card(it){return `<button class="card" data-id="${it.id}"><div class="po" style="background:${grad(it.title)}">${it.poster?`<img src="${esc(it.poster)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(it.title)}</span></div><div class="m">${esc(it.genre)}${it.year?' · '+esc(it.year):''}${it.eps&&it.eps.length?' · '+it.eps.length+' ep':''}</div></button>`}
+function nav(){const n=[['home','Home'],['movies','Movies'],['anime','Anime'],['series','Web Series'],['ext','Extensions'],['set','Settings']];
+$('#nav').innerHTML=n.map(x=>`<button data-v="${x[0]}" class="${v===x[0]?'on':''}">${x[1]}</button>`).join('')}
+function render(){nav();const m=$('#main');
+if(q){const r=S.items.filter(i=>(i.title+i.genre+i.desc).toLowerCase().includes(q.toLowerCase()));m.innerHTML=`<h2>Results for “${esc(q)}”</h2>`+(r.length?`<div class="grid">${r.map(card).join('')}</div>`:'<div class="empty">Nothing matches. Try another title or genre.</div>');return}
+if(v==='home'){const h=S.items[0];let o='';
+o+=h?`<div class="hero" style="background:linear-gradient(90deg,#000b,#0000),${grad(h.title)}"><div class="m" style="color:#ddd">${SEC[h.sec].n} · ${esc(h.genre)}</div><h1>${esc(h.title)}</h1><p>${esc(h.desc)}</p><div class="rowb"><button class="btn" data-id="${h.id}">Play</button><button class="btn g" data-act="add">Add your own</button></div></div>`:`<div class="empty">Nothing here yet. Use Add to upload your first title.</div>`;
+for(const k in SEC){const r=S.items.filter(i=>i.sec===k);if(r.length)o+=`<div class="sh"><h2>${SEC[k].n}</h2><button data-v="${k}">View all</button></div><div class="row">${r.map(card).join('')}</div>`}
+m.innerHTML=o}
+else if(SEC[v]){const g=['All',...SEC[v].g];const r=S.items.filter(i=>i.sec===v&&(f==='All'||i.genre===f));
+m.innerHTML=`<h2>${SEC[v].n}</h2><div class="chips">${g.map(x=>`<button class="chip ${f===x?'on':''}" data-f="${x}">${x}</button>`).join('')}</div>`+(r.length?`<div class="grid">${r.map(card).join('')}</div>`:`<div class="empty">No titles in ${f==='All'?SEC[v].n:f} yet. Use Add to upload one.</div>`)}
+else if(v==='ext'){m.innerHTML=`<h2>Extensions</h2><div class="panel"><b>Video player</b><p>Choose how videos play. Auto picks the right one for each link.</p>
+${[['auto','Auto'],['native','Built-in HTML5 player'],['iframe','Embed any page (iframe)'],...S.players.map(p=>[p.id,p.name])].map(p=>`<div class="pl"><label style="flex:1;display:flex;gap:10px;align-items:center"><input type="radio" name="pl" value="${esc(p[0])}" ${S.player===p[0]?'checked':''}> ${esc(p[1])}</label>${S.players.find(x=>x.id===p[0])?`<button class="btn g" data-del-pl="${esc(p[0])}">Remove</button>`:''}</div>`).join('')}</div>
+<div class="panel"><b>Add a custom player</b><p>Paste the player’s embed link and put {url} where the video link goes. Example: https://player.example.com/embed?src={url}</p>
+<div class="f"><input id="pn" placeholder="Player name"><input id="pt" placeholder="https://…/embed?src={url}"><button class="btn" data-act="addpl">Add player</button></div></div>
+<div class="panel"><b>Good to know</b><p>This site runs in the browser, so extensions work as embeddable players. Scripts from GitHub can’t be loaded directly, and desktop apps like VLC can’t run here.</p></div>`}
+else if(v==='set'){m.innerHTML=`<h2>Settings</h2><div class="panel"><b>Main theme</b><p>Background and surfaces.</p><div class="rowb">${Object.keys(THEMES).map(k=>`<button class="sw ${S.theme===k?'on':''}" data-theme="${k}" title="${k}" aria-label="${k}" style="background:${THEMES[k][0]};outline:1px solid #8886"></button>`).join('')}</div></div>
+<div class="panel"><b>Accent color</b><p>Buttons, highlights and clicks.</p><div class="rowb">${Object.keys(ACC).map(k=>`<button class="sw ${S.accent===k?'on':''}" data-acc="${k}" title="${k}" aria-label="${k}" style="background:${ACC[k]}"></button>`).join('')}</div></div>
+<div class="panel"><b>Social links</b><p>Shown in the footer. Paste full links starting with https://</p><div class="f"><input id="s-tg" placeholder="Telegram link" value="${esc(S.social.tg)}"><input id="s-wa" placeholder="WhatsApp link" value="${esc(S.social.wa)}"><input id="s-fb" placeholder="Facebook link" value="${esc(S.social.fb)}"><button class="btn" data-act="soc">Save links</button></div></div>
+<div class="panel"><b>Your data</b><p>Titles and settings are saved in this browser only.</p><div class="rowb"><button class="btn g" data-act="demo">Remove sample titles</button><button class="btn g" data-act="wipe">Delete all titles</button></div></div>`}}
+function ytId(u){const m=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);return m&&m[1]}
+function player(it,ep){const o=ep||it;let u=blobs[o.id]||o.src;
+if(!u)return o.local?'This file was added in an earlier visit. Add it again or use a video link.':'No video linked yet. Edit this title or add a new one with a video link.';
+const c=S.players.find(p=>p.id===S.player),fr=s=>`<iframe src="${esc(s)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+if(c)return fr(c.tpl.replace('{url}',encodeURIComponent(u)));
+const vf=/\.(mp4|webm|ogg|mov|m3u8)(\?|$)/i.test(u)||u.startsWith('blob:');
+if(S.player==='native'||(S.player==='auto'&&vf))return `<video ${/[.]m3u8/i.test(u)?'data-hls':''} src="${esc(u)}" controls playsinline autoplay></video>`;
+if(S.player==='auto'&&ytId(u))return fr('https://www.youtube.com/embed/'+ytId(u));
+return fr(u)}
+function open(id,s,n){const it=S.items.find(i=>i.id===id);if(!it)return;const E=it.eps||[],ep=E.find(x=>x.s==s&&x.n==n)||E[0];
+$('#modal').innerHTML=`<div class="modal" data-act="close"><div class="box" onclick="event.stopPropagation()"><div class="vid">${player(it,ep)}</div><h2 style="margin:14px 0 2px">${esc(it.title)}${ep?' · S'+ep.s+' E'+ep.n:''}</h2><div class="m">${SEC[it.sec].n} · ${esc(it.genre)}${it.year?' · '+esc(it.year):''}</div><p style="margin-top:8px">${esc(it.desc)}</p>${eps(it,ep)}<div class="rowb"><button class="btn g" data-act="close">Close</button>${it.sec!=='movies'?`<button class="btn g" data-addep="${it.id}">Add episode</button>`:''}<button class="btn g" data-del="${it.id}">Delete</button></div></div></div>`;hls()}
+function hls(){const m=document.querySelector('video[data-hls]');if(!m)return;const u=m.getAttribute('src');if(!m.canPlayType('application/vnd.apple.mpegurl')&&window.Hls&&Hls.isSupported()){m.removeAttribute('src');const h=new Hls();h.loadSource(u);h.attachMedia(m)}}
+function eps(it,ep){const E=it.eps||[];if(it.sec==='movies')return '';if(!E.length)return '<div class="m" style="margin-top:10px">No episodes yet. Use Add episode.</div>';
+const ss=[...new Set(E.map(x=>x.s))].sort((a,b)=>a-b);
+return `<div class="chips" style="margin:12px 0 0">${ss.map(x=>`<button class="chip ${x==ep.s?'on':''}" data-ep="${it.id}|${x}|${E.find(y=>y.s==x).n}">Season ${x}</button>`).join('')}</div><div class="eps">${E.filter(x=>x.s==ep.s).sort((a,b)=>a.n-b.n).map(x=>`<button class="epb ${x===ep?'on':''}" data-ep="${it.id}|${x.s}|${x.n}"><b>${x.n}</b>${esc(x.t||'Episode '+x.n)}</button>`).join('')}</div>`}
+function addEp(id){const it=S.items.find(i=>i.id===id),l=(it.eps||[]).slice(-1)[0];
+$('#modal').innerHTML=`<div class="modal" data-act="close"><div class="box sm" onclick="event.stopPropagation()"><h2 style="margin-top:0">Add episode · ${esc(it.title)}</h2><div class="f"><div class="two"><label>Season<input id="e-s" inputmode="numeric" value="${l?l.s:1}"></label><label>Episode<input id="e-n" inputmode="numeric" value="${l?l.n+1:1}"></label></div><label>Episode title (optional)<input id="e-t"></label><label>Video link (.m3u8, .mp4 or embed)<input id="e-v" placeholder="https://…"></label><label>Or pick a video file<input id="e-f" type="file" accept="video/*"></label><div class="rowb"><button class="btn" data-saveep="${id}">Save episode</button><button class="btn g" data-act="close">Cancel</button></div></div></div></div>`}
+function saveEp(id){const it=S.items.find(i=>i.id===id),file=$('#e-f').files[0],src=file?'':$('#e-v').value.trim();if(!src&&!file){$('#e-v').focus();return}
+const e={id:'e'+Date.now(),s:+$('#e-s').value||1,n:+$('#e-n').value||1,t:$('#e-t').value.trim(),src,local:!!file};if(file)blobs[e.id]=URL.createObjectURL(file);
+(it.eps=it.eps||[]).push(e);save();open(id,e.s,e.n)}
+function foot(){const L=[['tg','Telegram'],['wa','WhatsApp'],['fb','Facebook']];$('#ft').innerHTML=`<div class="fi"><span>© ${new Date().getFullYear()} WHAT. All rights reserved.</span><div class="soc">${L.map(l=>S.social[l[0]]?`<a href="${esc(S.social[l[0]])}" target="_blank" rel="noopener noreferrer">${l[1]}</a>`:`<span title="Add this link in Settings">${l[1]}</span>`).join('')}</div></div>`}
+function addForm(){const opt=k=>SEC[k].g.map(g=>`<option>${g}</option>`).join('');
+$('#modal').innerHTML=`<div class="modal" data-act="close"><div class="box sm" onclick="event.stopPropagation()"><h2 style="margin-top:0">Add a title</h2><div class="f">
+<div class="fh">Details</div><label>Title<input id="a-t"></label>
+<label>Section<select id="a-s">${Object.keys(SEC).map(k=>`<option value="${k}">${SEC[k].n}</option>`).join('')}</select></label>
+<label>Genre<select id="a-g">${opt('movies')}</select></label>
+<label>Year<input id="a-y" inputmode="numeric" maxlength="4"></label>
+<div class="two" id="a-ep" hidden><label>Season<input id="a-se" inputmode="numeric" value="1"></label><label>Episode<input id="a-en" inputmode="numeric" value="1"></label></div>
+<div class="fh">Poster</div><label>Poster image link (optional)<input id="a-p" placeholder="https://…"></label>
+<div class="fh">Video</div><label>Video link (.m3u8, .mp4 or embed)<input id="a-v" placeholder="https://…"></label>
+<label>Or pick a video file from this device (works until you close the tab)<input id="a-f" type="file" accept="video/*"></label>
+<div class="fh">About</div><label>Description<textarea id="a-d" rows="3"></textarea></label>
+<div class="rowb"><button class="btn" data-act="save">Save title</button><button class="btn g" data-act="close">Cancel</button></div></div></div></div>`;
+$('#a-s').onchange=e=>{$('#a-g').innerHTML=opt(e.target.value);$('#a-ep').hidden=e.target.value==='movies'}}
+function saveItem(){const t=$('#a-t').value.trim();if(!t){$('#a-t').focus();return}
+const id='u'+Date.now(),file=$('#a-f').files[0];if(file)blobs[id]=URL.createObjectURL(file);
+const sec=$('#a-s').value,src=file?'':$('#a-v').value.trim(),it={id,sec,genre:$('#a-g').value,title:t,year:$('#a-y').value.trim(),desc:$('#a-d').value.trim(),poster:$('#a-p').value.trim(),src:sec==='movies'?src:'',local:sec==='movies'&&!!file};
+if(sec!=='movies'&&(src||file)){it.eps=[{id:id+'e',s:+$('#a-se').value||1,n:+$('#a-en').value||1,t:'',src,local:!!file}];if(file)blobs[id+'e']=blobs[id]}
+S.items.unshift(it);
+save();$('#modal').innerHTML='';v=S.items[0].sec;f='All';render()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-v],[data-id],[data-f],[data-theme],[data-acc],[data-act],[data-del],[data-del-pl],[data-ep],[data-addep],[data-saveep]');if(!t)return;const d=t.dataset;
+if(d.v){v=d.v;f='All';q='';$('#q').value='';render();scrollTo(0,0)}
+else if(d.id)open(d.id);
+else if(d.f){f=d.f;render()}
+else if(d.theme){S.theme=d.theme;save();theme();render()}
+else if(d.acc){S.accent=d.acc;save();theme();render()}
+else if(d.del){if(confirm('Delete this title?')){S.items=S.items.filter(i=>i.id!==d.del);save();$('#modal').innerHTML='';render()}}
+else if(d.delPl){S.players=S.players.filter(p=>p.id!==d.delPl);if(S.player===d.delPl)S.player='auto';save();render()}
+else if(d.ep){const p=d.ep.split('|');open(p[0],p[1],p[2])}
+else if(d.addep)addEp(d.addep);
+else if(d.saveep)saveEp(d.saveep);
+else if(d.act==='soc'){const u=x=>/^https?:[/][/]/i.test(x)?x:'';S.social={tg:u($('#s-tg').value.trim()),wa:u($('#s-wa').value.trim()),fb:u($('#s-fb').value.trim())};save();foot();alert('Links saved.')}
+else if(d.act==='close'){if(e.target===t||t.tagName==='BUTTON')$('#modal').innerHTML=''}
+else if(d.act==='add')addForm();
+else if(d.act==='save')saveItem();
+else if(d.act==='addpl'){const n=$('#pn').value.trim(),u=$('#pt').value.trim();if(n&&u.includes('{url}')){S.players.push({id:'p'+Date.now(),name:n,tpl:u});save();render()}else alert('Enter a name and a link that contains {url}.')}
+else if(d.act==='demo'){S.items=S.items.filter(i=>!i.id.startsWith('d'));save();render()}
+else if(d.act==='wipe'){if(confirm('Delete every title?')){S.items=[];save();render()}}});
+document.addEventListener('change',e=>{if(e.target.name==='pl'){S.player=e.target.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').innerHTML=''});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();render()});
+theme();render();foot();
+</script></body></html>
